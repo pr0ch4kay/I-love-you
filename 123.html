@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Тёплое признание | Сердце говорит</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ffe6f0 0%, #ffccdc 50%, #feb3c6 100%);
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* Фоновые плавающие сердечки */
+    .bg-heart {
+      position: fixed;
+      font-size: 1.8rem;
+      opacity: 0.2;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatHeart 12s infinite ease-in-out;
+    }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.25; }
+      80% { opacity: 0.25; }
+      100% { transform: translateY(-20vh) rotate(15deg); opacity: 0; }
+    }
+
+    /* главная карточка */
+    .love-card {
+      position: relative;
+      z-index: 10;
+      max-width: 620px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(2px);
+      border-radius: 56px;
+      box-shadow: 0 30px 45px -20px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+      padding: 2rem 2rem 2.5rem;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    @media (max-width: 550px) {
+      .love-card {
+        padding: 1.8rem 1.2rem 2rem;
+        border-radius: 40px;
+      }
+    }
+
+    .heart-icon {
+      font-size: 4.5rem;
+      display: inline-block;
+      animation: pulse 1.6s infinite ease;
+      filter: drop-shadow(0 8px 12px rgba(219, 68, 100, 0.3));
+      margin-bottom: 0.25rem;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); text-shadow: 0 0 0 rgba(255, 80, 120, 0.4); }
+      50% { transform: scale(1.12); text-shadow: 0 0 12px rgba(255, 80, 120, 0.6); }
+      100% { transform: scale(1); text-shadow: 0 0 0 rgba(255, 80, 120, 0); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #c43a6b, #ff8aa5);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin: 0.5rem 0 0.2rem;
+      letter-spacing: -0.3px;
+    }
+
+    .sub {
+      color: #b1547a;
+      font-weight: 500;
+      font-size: 1rem;
+      border-bottom: 1px dashed #f7b0c2;
+      display: inline-block;
+      padding-bottom: 5px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* кнопка признания — главный элемент */
+    .confess-btn {
+      background: linear-gradient(95deg, #ff7b9c, #ff4d6d);
+      border: none;
+      padding: 18px 32px;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      margin: 20px 0 12px;
+      box-shadow: 0 10px 20px -8px #c4456b;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.5px;
+      width: auto;
+      min-width: 260px;
+    }
+
+    .confess-btn i {
+      font-size: 1.3rem;
+      transition: transform 0.2s;
+    }
+
+    .confess-btn:hover {
+      transform: scale(1.02);
+      background: linear-gradient(95deg, #ff6a90, #ff3458);
+      box-shadow: 0 14px 22px -10px #b13a5c;
+    }
+
+    .confess-btn:disabled {
+      opacity: 0.7;
+      transform: scale(0.98);
+      cursor: default;
+      background: linear-gradient(95deg, #c97e95, #bd5e78);
+      box-shadow: none;
+    }
+
+    /* скрытое сообщение признания */
+    .confession-message {
+      background: #fff9fb;
+      border-radius: 48px;
+      margin-top: 28px;
+      padding: 20px 24px;
+      text-align: left;
+      border: 1px solid #ffe2ec;
+      box-shadow: 0 12px 20px -12px rgba(170, 70, 90, 0.2);
+      display: none;
+      animation: fadeSlideUp 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .message-text {
+      font-size: 1rem;
+      line-height: 1.55;
+      color: #341f28;
+      font-weight: 500;
+    }
+
+    .message-text p {
+      margin-bottom: 1rem;
+    }
+
+    .message-text .big-heart {
+      text-align: center;
+      font-size: 2rem;
+      margin: 15px 0 5px;
+      color: #e75a7e;
+    }
+
+    .signature {
+      text-align: right;
+      margin-top: 12px;
+      font-style: italic;
+      color: #b65c7c;
+      font-weight: 500;
+      border-top: 1px solid #ffdae5;
+      padding-top: 14px;
+    }
+
+    .note {
+      font-size: 0.75rem;
+      color: #bc7f96;
+      margin-top: 28px;
+      opacity: 0.8;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 0.7rem;
+      color: #e3a1b6;
+    }
+
+    /* анимация падающих сердечек */
+    .falling-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 1.5rem;
+      user-select: none;
+      animation: fallLinear 2.2s forwards ease-in;
+    }
+
+    @keyframes fallLinear {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+      }
+      80% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(110vh) rotate(25deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Фоновые парящие сердечки (декор) -->
+<div id="bgHeartsContainer"></div>
+
+<div class="love-card">
+  <div class="heart-icon">❤️‍🔥</div>
+  <h1>Тёплые чувства</h1>
+  <div class="sub">самому нежному человеку</div>
+
+  <!-- Единственная кнопка с нужным текстом -->
+  <button class="confess-btn" id="confessBtn">
+    <i class="fas fa-envelope-open-text"></i> Если хочешь узнать мои чувства, то нажми
+  </button>
+
+  <!-- Контейнер для признания (изначально скрыт) -->
+  <div id="confessionContainer" class="confession-message">
+    <div class="message-text" id="messageText">
+      <!-- Текст признания появится динамически -->
+    </div>
+  </div>
+
+  <div class="note">
+    <i class="fas fa-heart" style="font-size: 0.7rem;"></i> Нажми на кнопку — и моё сердце откроется тебе.
+  </div>
+  <footer>✨ Искренне и от всей души ✨</footer>
+</div>
+
+<script>
+  // ---------- Фоновые парящие сердечки (атмосфера) ----------
+  function createFloatingHeart() {
+    const heartDiv = document.createElement('div');
+    heartDiv.classList.add('bg-heart');
+    const heartSymbols = ['❤️', '💖', '🌸', '✨', '💗', '🌹', '💘'];
+    heartDiv.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+    const size = Math.floor(Math.random() * 28 + 18);
+    heartDiv.style.fontSize = size + 'px';
+    heartDiv.style.left = Math.random() * 100 + '%';
+    heartDiv.style.animationDuration = Math.random() * 8 + 8 + 's';
+    heartDiv.style.animationDelay = Math.random() * 12 + 's';
+    heartDiv.style.opacity = Math.random() * 0.3 + 0.1;
+    document.getElementById('bgHeartsContainer').appendChild(heartDiv);
+    setTimeout(() => {
+      if (heartDiv && heartDiv.remove) heartDiv.remove();
+    }, 15000);
+  }
+
+  // запускаем фоновые сердечки
+  for (let i = 0; i < 16; i++) {
+    setTimeout(() => createFloatingHeart(), i * 500);
+  }
+  setInterval(() => {
+    createFloatingHeart();
+  }, 4000);
+
+  // ---------- Эффект падающих сердечек (дождь любви) ----------
+  function createFallingHearts(count = 45) {
+    for (let i = 0; i < count; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('falling-heart');
+      const heartVariants = ['❤️', '💖', '💗', '❤️‍🔥', '🌸', '🌺', '💘', '💓'];
+      heart.innerHTML = heartVariants[Math.floor(Math.random() * heartVariants.length)];
+      const size = Math.floor(Math.random() * 24 + 18);
+      heart.style.fontSize = size + 'px';
+      heart.style.left = Math.random() * (window.innerWidth - 50) + 'px';
+      heart.style.top = '-20px';
+      const duration = Math.random() * 1.5 + 1.4;
+      heart.style.animation = `fallLinear ${duration}s forwards ease-in`;
+      document.body.appendChild(heart);
+      heart.addEventListener('animationend', () => {
+        if (heart && heart.remove) heart.remove();
+      });
+    }
+  }
+
+  // ---------- Текст признания (тёплый, без привязки к конкретному имени) ----------
+  function getConfessionText() {
+    return `
+      <p>💌 <strong>Ксюша</strong>, сегодня я решаюсь открыть тебе своё сердце... Без лишних слов, но со всей нежностью, которую чувствую.</p>
+      <p>Ты — невероятный человек. Каждый раз, когда я вижу тебя или думаю о тебе, внутри всё наполняется светом и теплом. Твоя улыбка согревает, как лучи солнца, твоя доброта делает этот мир лучше. 🌷</p>
+      <p>Я давно хотел признаться: ты стала для меня кем-то гораздо большим, чем просто друг. Рядом с тобой я чувствую спокойствие и радость, и каждый миг, проведённый вместе, я храню в самом тёплом уголке памяти.</p>
+      <p>Мои чувства — это не мимолётное увлечение. Это искренняя нежность, восхищение и желание заботиться о тебе, дарить поддержку и делать тебя счастливой. Ты заслуживаешь только самых светлых эмоций. ✨</p>
+      <p>Я хочу быть рядом, когда тебе грустно или весело, разделять твои мечты и просто быть твоей опорой. Ты особенная, и мне очень дорога связь между нами. ❤️</p>
+      <div class="big-heart">❤️‍🩹 💞 🕊️</div>
+      <p>Спасибо, что ты есть. Я буду рад, если ты примешь мои чувства. И даже если нет — я всегда останусь рядом как искренний друг. Но в моём сердце ты — самая прекрасная история.</p>
+      <div class="signature">С теплом и любовью, <i>тот, кто всегда будет тебя ценить</i></div>
+    `;
+  }
+
+  // ---------- Логика кнопки ----------
+  let confessed = false;
+  const confessBtn = document.getElementById('confessBtn');
+  const confessionContainer = document.getElementById('confessionContainer');
+  const messageTextDiv = document.getElementById('messageText');
+
+  function revealConfession() {
+    if (confessed) return;
+
+    // заполняем текст признания
+    messageTextDiv.innerHTML = getConfessionText();
+
+    // показываем контейнер с анимацией
+    confessionContainer.style.display = "block";
+
+    // запускаем дождь из сердечек
+    createFallingHearts(48);
+
+    // меняем состояние кнопки (делаем неактивной, меняем текст)
+    confessBtn.disabled = true;
+    confessBtn.innerHTML = '<i class="fas fa-heart"></i> Мои чувства открыты тебе ❤️';
+    confessed = true;
+
+    // лёгкая вибрация, если поддерживается
+    if (window.navigator && window.navigator.vibrate) {
+      window.navigator.vibrate(80);
+    }
+
+    // плавно прокручиваем к сообщению
+    setTimeout(() => {
+      confessionContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 150);
+
+    // небольшое изменение тени карточки для романтичного эффекта
+    const card = document.querySelector('.love-card');
+    card.style.transition = 'box-shadow 0.5s';
+    card.style.boxShadow = '0 30px 45px -10px #d96f8f, 0 0 0 2px rgba(255,220,230,0.8) inset';
+  }
+
+  confessBtn.addEventListener('click', revealConfession);
+
+  // добавляем маленький эффект наведения на кнопку (дополнительно)
+  confessBtn.addEventListener('mouseenter', () => {
+    if (!confessed) {
+      confessBtn.style.transform = 'scale(1.02)';
+    }
+  });
+  confessBtn.addEventListener('mouseleave', () => {
+    if (!confessed) {
+      confessBtn.style.transform = 'scale(1)';
+    }
+  });
+</script>
+</body>
+</html>
